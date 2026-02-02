@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be My Valentine 💘</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#ff5f9e,#ffd1dc);
+  font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  padding:16px;
+}
+
+.card{
+  background:white;
+  width:100%;
+  max-width:420px;
+  border-radius:24px;
+  padding:22px;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.2);
+}
+
+h1{
+  font-size:28px;
+  margin-bottom:12px;
+}
+
+.photo{
+  width:200px;
+  height:200px;
+  margin:16px auto;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.buttons{
+  position:relative;
+  height:140px;
+  margin-top:10px;
+}
+
+button{
+  border:none;
+  padding:14px 22px;
+  font-size:16px;
+  font-weight:700;
+  border-radius:999px;
+  cursor:pointer;
+  position:absolute;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+#yes{
+  background:#ff2f7d;
+  color:white;
+  left:20px;
+  bottom:20px;
+}
+
+#no{
+  background:#111;
+  color:white;
+  right:20px;
+  bottom:20px;
+}
+
+.message{
+  font-size:18px;
+  font-weight:700;
+  margin-top:10px;
+  min-height:24px;
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:9999;
+}
+.confetti span{
+  position:absolute;
+  top:-10px;
+  width:8px;
+  height:12px;
+  opacity:.9;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Dumbo will you be my Valentine? 💖</h1>
+
+  <!-- HER IMAGE -->
+  <div class="photo">
+    <img src="aashi.jpg" alt="Her photo">
+  </div>
+
+  <div class="buttons" id="zone">
+    <button id="yes">Yes 💘</button>
+    <button id="no">No 🙃</button>
+  </div>
+
+  <div class="message" id="message"></div>
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const zone = document.getElementById("zone");
+const msg = document.getElementById("message");
+
+const noTexts = [
+  "really",
+  "are you sure",
+  "wear your spectacles",
+  "haha nice try",
+  "nope",
+  "do you even love me"
+];
+
+let noCount = 0;
+
+function moveNo(){
+  const z = zone.getBoundingClientRect();
+  const b = noBtn.getBoundingClientRect();
+
+  const maxX = z.width - b.width - 10;
+  const maxY = z.height - b.height - 10;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.style.right = "auto";
+  noBtn.style.bottom = "auto";
+}
+
+function dodgeNo(){
+  if(noCount < noTexts.length){
+    noBtn.textContent = noTexts[noCount];
+    noCount++;
+    moveNo();
+  } else {
+    noBtn.style.display = "none";
+    msg.textContent = "Nope… you don’t get a no 😌";
+  }
+}
+
+noBtn.addEventListener("mouseenter", dodgeNo);
+noBtn.addEventListener("touchstart", e => {
+  e.preventDefault();
+  dodgeNo();
+});
+
+yesBtn.addEventListener("click", () => {
+  msg.textContent = "YAYYY 💖 See you on Valentine’s 😘";
+  noBtn.style.display = "none";
+  confettiBurst();
+});
+
+function confettiBurst(){
+  const holder = document.getElementById("confetti");
+  const colors = ["#ff2f7d","#ffd700","#ffffff","#7c4dff","#00d4ff"];
+
+  for(let i=0;i<90;i++){
+    const c = document.createElement("span");
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (2 + Math.random()*2) + "s";
+    c.style.width = (6 + Math.random()*6) + "px";
+    c.style.height = (8 + Math.random()*8) + "px";
+
+    holder.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
